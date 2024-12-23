@@ -10,7 +10,7 @@ project(maze_solver)
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   rospy
-  std-msgs
+  std_msgs
 )
 
 ## System dependencies are found with CMake's conventions
@@ -103,10 +103,7 @@ find_package(catkin REQUIRED COMPONENTS
 ## CATKIN_DEPENDS: catkin_packages dependent projects also need
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
-#  INCLUDE_DIRS include
-#  LIBRARIES maze_solver
-#  CATKIN_DEPENDS roscpp rospy std-msgs
-#  DEPENDS system_lib
+  CATKIN_DEPENDS geometry_msgs sensor_msgs
 )
 
 ###########
