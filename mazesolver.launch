@@ -1,0 +1,15 @@
+<launch>
+  <!-- Dünya dosyasını yükle -->
+  <arg name="world_file" default="$(find maze_solver)/worlds/maze_world.world" />
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world_file)" />
+  </include>
+
+  <!-- Robotun tanımını yükle -->
+  <param name="robot_description" command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_waffle.urdf.xacro'" />
+
+  <!-- Robotu spawn et -->
+  <node name="spawn_robot" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-urdf -param robot_description -x 0 -y 0 -z 0.1 -model turtlebot3_burger"/>
+</launch>
+
